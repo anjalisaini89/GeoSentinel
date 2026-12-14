@@ -25,10 +25,9 @@ CHECKPOINT = (
 def load_tile(path: Path) -> np.ndarray:
     """Load a three-band GeoTIFF as a normalized image."""
     with rasterio.open(path) as src:
-        image = src.read([1, 2, 3]).astype(np.float32)
+        image = src.read([1, 2, 3])
 
-    if np.issubdtype(image.dtype, np.integer):
-        image /= 255.0
+    image = image.astype(np.float32) / 255.0
 
     return np.clip(image, 0.0, 1.0)
 
