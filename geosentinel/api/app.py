@@ -11,7 +11,6 @@ from pydantic import BaseModel, Field
 from geosentinel.embeddings.remoteclip import RemoteCLIPEmbedder
 from geosentinel.embeddings.vector_store import QdrantVectorStore
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CHECKPOINT_PATH = (
     PROJECT_ROOT
